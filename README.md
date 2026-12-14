@@ -2,6 +2,8 @@
 
 Stanislav Kim and Anton Pyrkin
 
+[![DOI](https://zenodo.org/badge/github/1496771867.svg)](https://doi.org/10.5281/zenodo.25209502)
+
 How accurately can a cart-pole be balanced if reducing the force also weakens the position measurements? This repository contains the two controllers, the linear and MuJoCo simulations, and the data for all 3,042 runs.
 
 ![State deviation and command at startup and in a late observation block](figures/cartpole_traces.png)
@@ -11,6 +13,8 @@ The shaded intervals mark four measurement steps. At startup, the linear model s
 [Noise dependence](figures/cartpole_noise_rate.pdf) · [Time histories](figures/cartpole_traces.pdf) · [Controller comparison](figures/cartpole_floor_comparison.pdf)
 
 ## Reproduce the results
+
+For the exact code and data used in the paper, download [version 1.0.0 from Zenodo](https://doi.org/10.5281/zenodo.25209503).
 
 From the repository root on Linux with Python 3.10, run
 
