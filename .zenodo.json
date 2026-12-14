@@ -1,0 +1,9 @@
+{
+  "title": "Simulation data and code for Minimax Regulation Limits with Control-Dependent Sensing",
+  "creators": [
+    { "name": "Kim, Stanislav", "affiliation": "ITMO University" },
+    { "name": "Pyrkin, Anton", "affiliation": "ITMO University" }
+  ],
+  "description": "Code and data for the cart-pole experiments in Minimax Regulation Limits with Control-Dependent Sensing. The archive includes the cyclic and observer-based controllers, all 3,042 linear and MuJoCo simulations, and scripts to reproduce Figures 1–3, Table 1 and the interval bounds on the ratio of worst-case radii.",
+  "license": "notspecified"
+}
