@@ -1,0 +1,873 @@
+{
+  "source": {
+    "source": "DeepMind Control Suite, cartpole/balance, single pole",
+    "source_url": "https://github.com/google-deepmind/dm_control",
+    "license": "Apache-2.0",
+    "versions": {
+      "dm-control": "1.0.34",
+      "mujoco": "3.3.7",
+      "numpy": "1.26.4",
+      "scipy": "1.11.4"
+    },
+    "xml_sha256": "b1d184ffa2f74260a6ad3113cbf6f539a048055fcf735b7ca2dbe426dd66fc22",
+    "asset_sha256": {
+      "./common/materials.xml": "83ee4f7d3f0c9b3003ad121c2c35169a32a922c437321278f27db60d577ccfac",
+      "./common/skybox.xml": "71db77c7c88dd4e1b54eb394deecfba673bbf539d110de68aa229dee00abf107",
+      "./common/visual.xml": "1e338ca511de35b902c4ca944d857c23fe4e7a5aea46a475cdc317dd454245b0"
+    },
+    "cartpole_python_sha256": "484bd4b71ed36bd44e8ebff850dab1475e6e2a1ac9c8b30296909332d5f682d8",
+    "native_dt": 0.01,
+    "control_interval": 0.2,
+    "native_substeps_per_command": 20,
+    "integrator_enum": 1,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "pole_length_m": 1.0,
+    "natural_time_s": 0.3192754284070505,
+    "state_scale_diagonal": [
+      1.0,
+      1.0,
+      3.1320919526731648,
+      3.1320919526731648
+    ],
+    "body_mass": [
+      0.0,
+      1.0,
+      0.1
+    ],
+    "body_inertia": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.010833333333333334,
+        0.01666666666666667,
+        0.020833333333333332
+      ],
+      [
+        0.009424592767295598,
+        0.009424592767295598,
+        0.00010010377358490566
+      ]
+    ],
+    "joint_damping": [
+      0.0005,
+      2e-06
+    ],
+    "joint_range": [
+      [
+        -1.8,
+        1.8
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "actuator_gear": [
+      [
+        10.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "control_bounds": [
+      -1.0,
+      1.0
+    ],
+    "state_names": [
+      "cart_position",
+      "pole_angle",
+      "cart_velocity",
+      "pole_angular_velocity"
+    ],
+    "state_units": [
+      "m",
+      "rad",
+      "m/s",
+      "rad/s"
+    ],
+    "adaptations": [
+      "deterministic driver initial states instead of suite random reset",
+      "held-command observation interval may exceed native dt",
+      "suite full-state observation and reward are not controller inputs"
+    ]
+  },
+  "initial_radius": 0.034,
+  "rows": [
+    {
+      "dt": 0.01,
+      "H": 4,
+      "output": "cart_and_angle",
+      "block_seconds": 0.08,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 91742.96534503235,
+      "observability_inverse_residual": 5.881800275301974e-15,
+      "steering_inverse_residual": 5.174832282844947e-11
+    },
+    {
+      "dt": 0.01,
+      "H": 8,
+      "output": "cart_and_angle",
+      "block_seconds": 0.12,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 3329.1507133726277,
+      "observability_inverse_residual": 5.881800275301974e-15,
+      "steering_inverse_residual": 4.458671879967658e-12
+    },
+    {
+      "dt": 0.01,
+      "H": 16,
+      "output": "cart_and_angle",
+      "block_seconds": 0.2,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 302.4398401289995,
+      "observability_inverse_residual": 5.881800275301974e-15,
+      "steering_inverse_residual": 4.155986021685074e-13
+    },
+    {
+      "dt": 0.01,
+      "H": 32,
+      "output": "cart_and_angle",
+      "block_seconds": 0.36,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 26.84578024815522,
+      "observability_inverse_residual": 5.881800275301974e-15,
+      "steering_inverse_residual": 1.1241330216413427e-13
+    },
+    {
+      "dt": 0.05,
+      "H": 4,
+      "output": "cart_and_angle",
+      "block_seconds": 0.4,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 238.29283257246166,
+      "observability_inverse_residual": 1.6050084835929795e-15,
+      "steering_inverse_residual": 7.474361050856316e-13
+    },
+    {
+      "dt": 0.05,
+      "H": 8,
+      "output": "cart_and_angle",
+      "block_seconds": 0.6000000000000001,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 11.86860990178869,
+      "observability_inverse_residual": 1.6050084835929795e-15,
+      "steering_inverse_residual": 5.157525623279889e-14
+    },
+    {
+      "dt": 0.05,
+      "H": 16,
+      "output": "cart_and_angle",
+      "block_seconds": 1.0,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 1.9452655489768267,
+      "observability_inverse_residual": 1.6050084835929795e-15,
+      "steering_inverse_residual": 3.898682291698884e-14
+    },
+    {
+      "dt": 0.05,
+      "H": 32,
+      "output": "cart_and_angle",
+      "block_seconds": 1.8,
+      "status": "ADMITTED",
+      "epsilon_top": 3.493226826151829e-09,
+      "beta": 116.92107580106584,
+      "radius_coefficient": 287.6308919607528,
+      "radius_upper_at_top": 0.017,
+      "initial_input_floor": 0.5261208479175835,
+      "input_first_at_top": 0.5540729277172203,
+      "input_recurrent_at_top": 0.04799868405904503,
+      "observability_condition": 6.67430465182741,
+      "Q": 1.2300215764783906,
+      "L": 16815.05666083568,
+      "observability_inverse_residual": 1.6050084835929795e-15,
+      "steering_inverse_residual": 1.3104410016682799e-13
+    },
+    {
+      "dt": 0.1,
+      "H": 4,
+      "output": "cart_and_angle",
+      "block_seconds": 0.8,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 37.418267882615524,
+      "observability_inverse_residual": 1.357163911592672e-15,
+      "steering_inverse_residual": 8.872987702968818e-14
+    },
+    {
+      "dt": 0.1,
+      "H": 8,
+      "output": "cart_and_angle",
+      "block_seconds": 1.2000000000000002,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 2.9414153041179194,
+      "observability_inverse_residual": 1.357163911592672e-15,
+      "steering_inverse_residual": 1.1856880512034748e-14
+    },
+    {
+      "dt": 0.1,
+      "H": 16,
+      "output": "cart_and_angle",
+      "block_seconds": 2.0,
+      "status": "ADMITTED",
+      "epsilon_top": 4.5381930020815754e-10,
+      "beta": 75.4005102352832,
+      "radius_coefficient": 798.0083589055482,
+      "radius_upper_at_top": 0.017,
+      "initial_input_floor": 0.9463169591009198,
+      "input_first_at_top": 0.9665479799573029,
+      "input_recurrent_at_top": 0.036326857319051026,
+      "observability_condition": 5.347919926032315,
+      "Q": 5.291796808903589,
+      "L": 30085.11871674967,
+      "observability_inverse_residual": 1.357163911592672e-15,
+      "steering_inverse_residual": 1.0225173193757837e-13
+    },
+    {
+      "dt": 0.1,
+      "H": 32,
+      "output": "cart_and_angle",
+      "block_seconds": 3.6,
+      "status": "ADMITTED",
+      "epsilon_top": 6.553496247728143e-13,
+      "beta": 1695.0451205388522,
+      "radius_coefficient": 20999.666314145456,
+      "radius_upper_at_top": 0.017,
+      "initial_input_floor": 0.5398322932842183,
+      "input_first_at_top": 0.5512813694383045,
+      "input_recurrent_at_top": 0.019554613563346437,
+      "observability_condition": 5.347919926032315,
+      "Q": 6.194426938755971,
+      "L": 17797690.95936818,
+      "observability_inverse_residual": 1.357163911592672e-15,
+      "steering_inverse_residual": 1.5285657401894528e-11
+    },
+    {
+      "dt": 0.2,
+      "H": 4,
+      "output": "cart_and_angle",
+      "block_seconds": 1.6,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 21.07079476551901,
+      "observability_inverse_residual": 1.7300204166809336e-15,
+      "steering_inverse_residual": 6.91251826618637e-14
+    },
+    {
+      "dt": 0.2,
+      "H": 8,
+      "output": "cart_and_angle",
+      "block_seconds": 2.4000000000000004,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 3.363559322969726,
+      "observability_inverse_residual": 1.7300204166809336e-15,
+      "steering_inverse_residual": 8.510503001677445e-14
+    },
+    {
+      "dt": 0.2,
+      "H": 16,
+      "output": "cart_and_angle",
+      "block_seconds": 4.0,
+      "status": "REJECTED_INITIAL_INPUT",
+      "initial_input_floor": 2.0994693694447015,
+      "observability_inverse_residual": 1.7300204166809336e-15,
+      "steering_inverse_residual": 8.743965804361305e-12
+    },
+    {
+      "dt": 0.2,
+      "H": 32,
+      "output": "cart_and_angle",
+      "block_seconds": 7.2,
+      "status": "REJECTED_INVERSE_RESIDUAL",
+      "observability_inverse_residual": 1.7300204166809336e-15,
+      "steering_inverse_residual": 1.21884927643082e-06
+    }
+  ],
+  "models": {
+    "0.01": {
+      "A": [
+        [
+          1.0,
+          -3.4676445425687895e-05,
+          0.031320843310513206,
+          -3.615440113659745e-07
+        ],
+        [
+          0.0,
+          1.0007628829554438,
+          1.1071336976272288e-07,
+          0.03132887350401709
+        ],
+        [
+          0.0,
+          -0.0022145468343634815,
+          0.9999951331699748,
+          -3.464816343093241e-05
+        ],
+        [
+          0.0,
+          0.048720141091323825,
+          7.070503897387149e-06,
+          1.0007622607498468
+        ]
+      ],
+      "b": [
+        0.00048667931585060414,
+        -0.0007069611712276271,
+        0.031077184826566826,
+        -0.04514876321783995
+      ],
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        3.1320919526731648,
+        3.1320919526731648
+      ],
+      "physical": {
+        "A": [
+          [
+            1.0,
+            -3.4676445425687895e-05,
+            0.009999975666034206,
+            -1.1543211911687504e-07
+          ],
+          [
+            0.0,
+            1.0007628829554438,
+            3.534805856138154e-08,
+            0.01000253950950535
+          ],
+          [
+            0.0,
+            -0.006936164318727692,
+            0.9999951331699747,
+            -3.464816343093241e-05
+          ],
+          [
+            0.0,
+            0.15259596184523652,
+            7.070503897387149e-06,
+            1.0007622607498468
+          ]
+        ],
+        "b": [
+          0.00048667931585060414,
+          -0.0007069611712276271,
+          0.09733660050702654,
+          -0.14141007794774269
+        ],
+        "c": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "control_interval": 0.01,
+        "diagnostics": {
+          "method": "central differences of held-command MuJoCo transition at zero",
+          "output_channel": "cart",
+          "fd_steps": [
+            0.001,
+            0.0003,
+            0.0001,
+            3e-05
+          ],
+          "fd_relative_changes": [
+            2.5481537340846995e-08,
+            2.2401356122723853e-09,
+            2.5481539335141127e-10
+          ],
+          "fd_convergence_tolerance": 1e-07,
+          "equilibrium_residual_inf": 0.0,
+          "controllability_rank": 4,
+          "observability_rank": 4,
+          "controllability_condition_2": 1349744.930279426,
+          "observability_condition_2": 12920955.438784963,
+          "observability_inverse_norm_2": 6459750.908060351,
+          "real_unstable_eigenvalues": [
+            1.0398309009418023
+          ],
+          "eigenvalues_real_imag": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.0398309009418023,
+              0.0
+            ],
+            [
+              0.9616939213776743,
+              0.0
+            ],
+            [
+              0.9999954545557895,
+              0.0
+            ]
+          ],
+          "scope": "numerical local model-admission check; not a robust or nonlinear certificate"
+        }
+      }
+    },
+    "0.05": {
+      "A": [
+        [
+          1.0,
+          -0.0008695529910661157,
+          0.15660269185634715,
+          -4.532322989374355e-05
+        ],
+        [
+          0.0,
+          1.019130310553621,
+          2.776269039325938e-06,
+          0.15760171435269119
+        ],
+        [
+          0.0,
+          -0.011140298222324967,
+          0.9999756562658991,
+          -0.0008694107186565188
+        ],
+        [
+          0.0,
+          0.2450893372747371,
+          3.556823489954906e-05,
+          1.019127180517541
+        ]
+      ],
+      "b": [
+        0.01216935734902836,
+        -0.01772788973808007,
+        0.15544712268215327,
+        -0.2271212687047093
+      ],
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        3.1320919526731648,
+        3.1320919526731648
+      ],
+      "physical": {
+        "A": [
+          [
+            1.0,
+            -0.0008695529910661157,
+            0.04999939153213255,
+            -1.4470593641116208e-05
+          ],
+          [
+            0.0,
+            1.019130310553621,
+            8.863944869040193e-07,
+            0.05031835486764107
+          ],
+          [
+            0.0,
+            -0.034892438412523194,
+            0.9999756562658991,
+            -0.0008694107186565188
+          ],
+          [
+            0.0,
+            0.7676423409642033,
+            3.556823489954906e-05,
+            1.019127180517541
+          ]
+        ],
+        "b": [
+          0.01216935734902836,
+          -0.01772788973808007,
+          0.48687468201897044,
+          -0.7113646979909395
+        ],
+        "c": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "control_interval": 0.05,
+        "diagnostics": {
+          "method": "central differences of held-command MuJoCo transition at zero",
+          "output_channel": "cart",
+          "fd_steps": [
+            0.001,
+            0.0003,
+            0.0001,
+            3e-05
+          ],
+          "fd_relative_changes": [
+            6.794881760947215e-08,
+            5.973523726995161e-09,
+            6.794883071276258e-10
+          ],
+          "fd_convergence_tolerance": 1e-07,
+          "equilibrium_residual_inf": 0.0,
+          "controllability_rank": 4,
+          "observability_rank": 4,
+          "controllability_condition_2": 12004.16869019107,
+          "observability_condition_2": 107731.34114718469,
+          "observability_inverse_norm_2": 53714.09033976647,
+          "real_unstable_eigenvalues": [
+            1.215664114094554
+          ],
+          "eigenvalues_real_imag": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.215664114094554,
+              0.0
+            ],
+            [
+              0.8225917602569511,
+              0.0
+            ],
+            [
+              0.9999772729855565,
+              0.0
+            ]
+          ],
+          "scope": "numerical local model-admission check; not a robust or nonlinear certificate"
+        }
+      }
+    },
+    "0.1": {
+      "A": [
+        [
+          1.0,
+          -0.003511449730867788,
+          0.3132015673922239,
+          -0.00036470846645257485
+        ],
+        [
+          0.0,
+          1.077253058684306,
+          1.121119617947923e-05,
+          0.32123287247194565
+        ],
+        [
+          0.0,
+          -0.022706525908066297,
+          0.999951251272546,
+          -0.003511159747675233
+        ],
+        [
+          0.0,
+          0.4995547814345043,
+          7.249635792415729e-05,
+          1.0772466788784731
+        ]
+      ],
+      "b": [
+        0.0487078617604363,
+        -0.071589189263157,
+        0.31128541684495653,
+        -0.46292611468340344
+      ],
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        3.1320919526731648,
+        3.1320919526731648
+      ],
+      "physical": {
+        "A": [
+          [
+            1.0,
+            -0.003511449730867788,
+            0.09999756460691198,
+            -0.00011644245187032423
+          ],
+          [
+            0.0,
+            1.077253058684306,
+            3.579459463158719e-06,
+            0.10256176297690786
+          ],
+          [
+            0.0,
+            -0.07111892706981918,
+            0.9999512512725459,
+            -0.003511159747675233
+          ],
+          [
+            0.0,
+            1.5646515108504127,
+            7.249635792415729e-05,
+            1.0772466788784731
+          ]
+        ],
+        "b": [
+          0.0487078617604363,
+          -0.071589189263157,
+          0.9749745490845999,
+          -1.4499271584821425
+        ],
+        "c": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "control_interval": 0.1,
+        "diagnostics": {
+          "method": "central differences of held-command MuJoCo transition at zero",
+          "output_channel": "cart",
+          "fd_steps": [
+            0.001,
+            0.0003,
+            0.0001,
+            3e-05
+          ],
+          "fd_relative_changes": [
+            9.078688229896938e-08,
+            7.981266459801065e-09,
+            9.078689083406656e-10
+          ],
+          "fd_convergence_tolerance": 1e-07,
+          "equilibrium_residual_inf": 0.0,
+          "controllability_rank": 4,
+          "observability_rank": 4,
+          "controllability_condition_2": 2131.1495543738615,
+          "observability_condition_2": 15213.570807168,
+          "observability_inverse_norm_2": 7520.940312140375,
+          "real_unstable_eigenvalues": [
+            1.4778392382989114
+          ],
+          "eigenvalues_real_imag": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              1.4778392382989114,
+              0.0
+            ],
+            [
+              0.6766572040487846,
+              0.0
+            ],
+            [
+              0.9999545464876294,
+              0.0
+            ]
+          ],
+          "scope": "numerical local model-admission check; not a robust or nonlinear certificate"
+        }
+      }
+    },
+    "0.2": {
+      "A": [
+        [
+          1.0,
+          -0.014588081054555115,
+          0.6263878007990136,
+          -0.0029852832712977655
+        ],
+        [
+          0.0,
+          1.3209473152667226,
+          4.6576158323714506e-05,
+          0.6920961000782923
+        ],
+        [
+          0.0,
+          -0.04892011010396494,
+          0.9999019958079195,
+          -0.014587456306168941
+        ],
+        [
+          0.0,
+          1.0762889992906204,
+          0.0001561898912819472,
+          1.3209335700406943
+        ]
+      ],
+      "b": [
+        0.19533101889577925,
+        -0.29741245804605265,
+        0.6258066082418958,
+        -0.9973518890267768
+      ],
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        3.1320919526731648,
+        3.1320919526731648
+      ],
+      "physical": {
+        "A": [
+          [
+            1.0,
+            -0.014588081054555115,
+            0.19999023344905525,
+            -0.0009531275953599953
+          ],
+          [
+            0.0,
+            1.3209473152667226,
+            1.487062290235856e-05,
+            0.22096927885134565
+          ],
+          [
+            0.0,
+            -0.15322228318051376,
+            0.9999019958079195,
+            -0.014587456306168941
+          ],
+          [
+            0.0,
+            3.3710361134288056,
+            0.0001561898912819472,
+            1.3209335700406943
+          ]
+        ],
+        "b": [
+          0.19533101889577925,
+          -0.29741245804605265,
+          1.9600838416041297,
+          -3.123797825604147
+        ],
+        "c": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "control_interval": 0.2,
+        "diagnostics": {
+          "method": "central differences of held-command MuJoCo transition at zero",
+          "output_channel": "cart",
+          "fd_steps": [
+            0.001,
+            0.0003,
+            0.0001,
+            3e-05
+          ],
+          "fd_relative_changes": [
+            1.3802617025860467e-07,
+            1.2134173606751745e-08,
+            1.3802621135891043e-09
+          ],
+          "fd_convergence_tolerance": 1e-07,
+          "equilibrium_residual_inf": 0.0,
+          "controllability_rank": 4,
+          "observability_rank": 4,
+          "controllability_condition_2": 1059.3692691481635,
+          "observability_condition_2": 2861.155607895141,
+          "observability_inverse_norm_2": 1364.114363930773,
+          "real_unstable_eigenvalues": [
+            2.1840088142455025
+          ],
+          "eigenvalues_real_imag": [
+            [
+              1.0,
+              0.0
+            ],
+            [
+              2.1840088142455025,
+              0.0
+            ],
+            [
+              0.4578649718285572,
+              0.0
+            ],
+            [
+              0.9999090950412788,
+              0.0
+            ]
+          ],
+          "scope": "numerical local model-admission check; not a robust or nonlinear certificate"
+        }
+      }
+    }
+  },
+  "selected": {
+    "dt": 0.05,
+    "H": 32,
+    "output": "cart_and_angle",
+    "block_seconds": 1.8,
+    "status": "ADMITTED",
+    "epsilon_top": 3.493226826151829e-09,
+    "beta": 116.92107580106584,
+    "radius_coefficient": 287.6308919607528,
+    "radius_upper_at_top": 0.017,
+    "initial_input_floor": 0.5261208479175835,
+    "input_first_at_top": 0.5540729277172203,
+    "input_recurrent_at_top": 0.04799868405904503,
+    "observability_condition": 6.67430465182741,
+    "Q": 1.2300215764783906,
+    "L": 16815.05666083568,
+    "observability_inverse_residual": 1.6050084835929795e-15,
+    "steering_inverse_residual": 1.3104410016682799e-13
+  },
+  "elapsed_seconds": 0.6053212811239064,
+  "protocol_sha256": "6095e8d8c43285ac9eeb718076cbf07a42de2b49f8e41227ae7e01131f45ea70",
+  "amendment_sha256": "321949e96d526cc37a8947b4606065131432bb0c2f04d1ef8685c8f7de687bee"
+}

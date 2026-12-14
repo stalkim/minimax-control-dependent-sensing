@@ -1,0 +1,56 @@
+{
+  "python": "3.10.12",
+  "platform_machine": "x86_64",
+  "numpy": "1.26.4",
+  "scipy": "1.11.4",
+  "numpy_build": {
+    "blas": {
+      "name": "openblas64",
+      "found": true,
+      "version": "0.3.23.dev",
+      "detection method": "pkgconfig",
+      "include directory": "/usr/local/include",
+      "lib directory": "/usr/local/lib",
+      "openblas configuration": "USE_64BITINT=1 DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= HASWELL MAX_THREADS=2",
+      "pc file directory": "/usr/local/lib/pkgconfig"
+    },
+    "lapack": {
+      "name": "dep139863411681952",
+      "found": true,
+      "version": "1.26.4",
+      "detection method": "internal",
+      "include directory": "unknown",
+      "lib directory": "unknown",
+      "openblas configuration": "unknown",
+      "pc file directory": "unknown"
+    }
+  },
+  "scipy_build": {
+    "blas": {
+      "name": "openblas",
+      "found": true,
+      "version": "0.3.21.dev",
+      "detection method": "pkgconfig",
+      "include directory": "/usr/local/include",
+      "lib directory": "/usr/local/lib",
+      "openblas configuration": "USE_64BITINT= DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= HASWELL MAX_THREADS=2",
+      "pc file directory": "/usr/local/lib/pkgconfig"
+    },
+    "lapack": {
+      "name": "openblas",
+      "found": true,
+      "version": "0.3.21.dev",
+      "detection method": "pkgconfig",
+      "include directory": "/usr/local/include",
+      "lib directory": "/usr/local/lib",
+      "openblas configuration": "USE_64BITINT= DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= HASWELL MAX_THREADS=2",
+      "pc file directory": "/usr/local/lib/pkgconfig"
+    },
+    "pybind11": {
+      "name": "pybind11",
+      "version": "2.11.0",
+      "detection method": "config-tool",
+      "include directory": "unknown"
+    }
+  }
+}

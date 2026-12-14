@@ -1,0 +1,375 @@
+{
+  "scope": "Review sensitivity extension, nominal linear observer, fixed level/initial states/error samples for both designs. Each surrogate and its controller are built from the same step. No additional member of the archived grids.",
+  "epsilon": 3.4932268261518284e-13,
+  "step_fine": 3e-05,
+  "step_alternate": 0.0001,
+  "X": 0.034,
+  "alpha_fine": 2.841691531372263e-06,
+  "cases": 18,
+  "commands_per_case": 720,
+  "peak_window_states": [
+    648,
+    720
+  ],
+  "per_step_input_test": [
+    {
+      "v": -6.309822734023614e-22,
+      "u": -2.841691531372263e-06
+    },
+    {
+      "v": 0.0,
+      "u": 2.841691531372263e-06
+    },
+    {
+      "v": 6.309822734023614e-22,
+      "u": 2.841691531372263e-06
+    }
+  ],
+  "fine_coefficients": {
+    "cyclic_upper": 287.6308919607528,
+    "observer_upper": 14.88642356341813,
+    "spectral_radius": 1.2156641140945545,
+    "observation_condition": 6.67430465182741,
+    "contraction": 0.48416538733481396,
+    "feedback_poles": [
+      [
+        0.4238492446569486,
+        0.0
+      ],
+      [
+        0.8542814241884867,
+        0.0
+      ],
+      [
+        0.8820476632872232,
+        0.05924794798890181
+      ],
+      [
+        0.8820476632872232,
+        -0.05924794798890181
+      ]
+    ],
+    "observer_poles": [
+      [
+        0.8547912912065423,
+        0.0003110481367803022
+      ],
+      [
+        0.8547912912065423,
+        -0.0003110481367803022
+      ],
+      [
+        0.08409523621456243,
+        0.0
+      ],
+      [
+        0.08223086228978659,
+        0.0
+      ]
+    ]
+  },
+  "alternate_coefficients": {
+    "cyclic_upper": 287.6308910171143,
+    "observer_upper": 14.886423555993257,
+    "spectral_radius": 1.215664113856045,
+    "observation_condition": 6.674304650008271,
+    "contraction": 0.4841653881190797,
+    "feedback_poles": [
+      [
+        0.4238492446910548,
+        0.0
+      ],
+      [
+        0.8542814241986526,
+        0.0
+      ],
+      [
+        0.8820476633825965,
+        0.0592479479412244
+      ],
+      [
+        0.8820476633825965,
+        -0.0592479479412244
+      ]
+    ],
+    "observer_poles": [
+      [
+        0.8547912912068876,
+        0.0003110481367354288
+      ],
+      [
+        0.8547912912068876,
+        -0.0003110481367354288
+      ],
+      [
+        0.08409523621455905,
+        0.0
+      ],
+      [
+        0.08223086229391581,
+        0.0
+      ]
+    ]
+  },
+  "absolute_relative_changes": {
+    "cyclic_upper": 3.2807272454249414e-09,
+    "observer_upper": 4.987681379020614e-10,
+    "spectral_radius": 1.961970585995232e-10,
+    "observation_condition": 2.725586423224513e-10,
+    "contraction": 1.6198302699166334e-09
+  },
+  "fine_tail_group_max": 1.6777627445915623e-06,
+  "alternate_tail_group_max": 1.7980367898429288e-06,
+  "saved_tail_group_max": 1.6777627445915623e-06,
+  "tail_max_rel_difference": 0.07168715936689019,
+  "sign_differences": 2407,
+  "cases_with_differences": 9,
+  "fine_vs_archived_sign_differences": 0,
+  "per_case": [
+    {
+      "id": "matched_e8_angle_plus_zero_floor_linear_nominal",
+      "peak_h_fine": 8.62226418328294e-07,
+      "peak_h_coarse": 8.455757509075715e-07,
+      "saved_peak": 8.62226418328294e-07,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 297,
+      "first_difference": 179,
+      "smallest_nonzero_abs_v": 2.8934189310762514e-09,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467280609025213,
+      "max_abs_u_coarse": 0.646728060561615
+    },
+    {
+      "id": "matched_e8_angle_plus_constant_0_floor_linear_nominal",
+      "peak_h_fine": 1.3168977377620571e-06,
+      "peak_h_coarse": 1.3349291795985344e-06,
+      "saved_peak": 1.3168977377620571e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 230,
+      "first_difference": 249,
+      "smallest_nonzero_abs_v": 1.994087436680677e-08,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467288443396899,
+      "max_abs_u_coarse": 0.6467288439987844
+    },
+    {
+      "id": "matched_e8_angle_plus_constant_1_floor_linear_nominal",
+      "peak_h_fine": 1.453819875188156e-06,
+      "peak_h_coarse": 1.453819874718584e-06,
+      "saved_peak": 1.453819875188156e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 4.513024352692187e-09,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467303991718995,
+      "max_abs_u_coarse": 0.6467303988309933
+    },
+    {
+      "id": "matched_e8_angle_plus_alternating_0_floor_linear_nominal",
+      "peak_h_fine": 8.53560367171675e-07,
+      "peak_h_coarse": 8.535603669734918e-07,
+      "saved_peak": 8.53560367171675e-07,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 1.5945401590929135e-08,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467288443396899,
+      "max_abs_u_coarse": 0.6467288439987844
+    },
+    {
+      "id": "matched_e8_angle_plus_alternating_1_floor_linear_nominal",
+      "peak_h_fine": 1.2128023958052329e-06,
+      "peak_h_coarse": 1.212802395400943e-06,
+      "saved_peak": 1.2128023958052329e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 3.3239778248411616e-08,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467303991718995,
+      "max_abs_u_coarse": 0.6467303988309933
+    },
+    {
+      "id": "matched_e8_angle_plus_witness_floor_linear_nominal",
+      "peak_h_fine": 1.6777627445915623e-06,
+      "peak_h_coarse": 1.7980367898429288e-06,
+      "saved_peak": 1.6777627445915623e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 226,
+      "first_difference": 210,
+      "smallest_nonzero_abs_v": 4.7625477053804144e-09,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467257208741667,
+      "max_abs_u_coarse": 0.6467257205332605
+    },
+    {
+      "id": "matched_e8_angle_minus_zero_floor_linear_nominal",
+      "peak_h_fine": 8.831050085754474e-07,
+      "peak_h_coarse": 8.630014484448102e-07,
+      "saved_peak": 8.831050085754474e-07,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 280,
+      "first_difference": 177,
+      "smallest_nonzero_abs_v": 9.944454145913796e-10,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467337215926989,
+      "max_abs_u_coarse": 0.6467337212517882
+    },
+    {
+      "id": "matched_e8_angle_minus_constant_0_floor_linear_nominal",
+      "peak_h_fine": 1.3215898553866696e-06,
+      "peak_h_coarse": 1.3013620156847856e-06,
+      "saved_peak": 1.3215898553866696e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 232,
+      "first_difference": 290,
+      "smallest_nonzero_abs_v": 5.070707024632926e-10,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467329381555303,
+      "max_abs_u_coarse": 0.6467329378146188
+    },
+    {
+      "id": "matched_e8_angle_minus_constant_1_floor_linear_nominal",
+      "peak_h_fine": 1.4538198751881552e-06,
+      "peak_h_coarse": 1.4538198747185855e-06,
+      "saved_peak": 1.4538198751881552e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 4.490863582767775e-09,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467313833233208,
+      "max_abs_u_coarse": 0.6467313829824103
+    },
+    {
+      "id": "matched_e8_angle_minus_alternating_0_floor_linear_nominal",
+      "peak_h_fine": 8.535603671716744e-07,
+      "peak_h_coarse": 8.53560366973492e-07,
+      "saved_peak": 8.535603671716744e-07,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 1.5910172039972732e-08,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467329381555303,
+      "max_abs_u_coarse": 0.6467329378146188
+    },
+    {
+      "id": "matched_e8_angle_minus_alternating_1_floor_linear_nominal",
+      "peak_h_fine": 1.2128023958052325e-06,
+      "peak_h_coarse": 1.2128023954009422e-06,
+      "saved_peak": 1.2128023958052325e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 3.321268402309665e-08,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467313833233208,
+      "max_abs_u_coarse": 0.6467313829824103
+    },
+    {
+      "id": "matched_e8_angle_minus_witness_floor_linear_nominal",
+      "peak_h_fine": 1.1647892223594367e-06,
+      "peak_h_coarse": 1.4438925255146506e-06,
+      "saved_peak": 1.1647892223594367e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 272,
+      "first_difference": 201,
+      "smallest_nonzero_abs_v": 7.76921113700576e-10,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 0.6467360616210536,
+      "max_abs_u_coarse": 0.6467360612801428
+    },
+    {
+      "id": "matched_e8_zero_zero_floor_linear_nominal",
+      "peak_h_fine": 8.031067434256088e-07,
+      "peak_h_coarse": 7.979839713780069e-07,
+      "saved_peak": 8.031067434256088e-07,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 284,
+      "first_difference": 102,
+      "smallest_nonzero_abs_v": 1.6276660316734074e-10,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 2.8439003191946486e-06,
+      "max_abs_u_coarse": 2.8416915299661117e-06
+    },
+    {
+      "id": "matched_e8_zero_constant_0_floor_linear_nominal",
+      "peak_h_fine": 1.3289367648765853e-06,
+      "peak_h_coarse": 1.2768229926527348e-06,
+      "saved_peak": 1.3289367648765853e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 282,
+      "first_difference": 165,
+      "smallest_nonzero_abs_v": 9.935521755569868e-10,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 3.292685117358438e-06,
+      "max_abs_u_coarse": 3.3647004712253487e-06
+    },
+    {
+      "id": "matched_e8_zero_constant_1_floor_linear_nominal",
+      "peak_h_fine": 1.4538198751881548e-06,
+      "peak_h_coarse": 1.4538198747185845e-06,
+      "saved_peak": 1.4538198751881548e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 2.9918113404359837e-07,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 6.55725114077219e-06,
+      "max_abs_u_coarse": 6.557251138669747e-06
+    },
+    {
+      "id": "matched_e8_zero_alternating_0_floor_linear_nominal",
+      "peak_h_fine": 8.53560367171674e-07,
+      "peak_h_coarse": 8.535603669734923e-07,
+      "saved_peak": 8.53560367171674e-07,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 3.4414897284161677e-10,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 4.742463401115152e-06,
+      "max_abs_u_coarse": 4.742463310264826e-06
+    },
+    {
+      "id": "matched_e8_zero_alternating_1_floor_linear_nominal",
+      "peak_h_fine": 1.2128023958052312e-06,
+      "peak_h_coarse": 1.2128023954009422e-06,
+      "saved_peak": 1.2128023958052312e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 0,
+      "first_difference": null,
+      "smallest_nonzero_abs_v": 5.8076498517450915e-08,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 7.405503183140261e-06,
+      "max_abs_u_coarse": 7.405503177670939e-06
+    },
+    {
+      "id": "matched_e8_zero_witness_floor_linear_nominal",
+      "peak_h_fine": 1.2470630165170352e-06,
+      "peak_h_coarse": 1.2614434454730694e-06,
+      "saved_peak": 1.2470630165170352e-06,
+      "fine_saved_sign_differences": 0,
+      "sign_differences": 304,
+      "first_difference": 111,
+      "smallest_nonzero_abs_v": 3.0960752463324177e-09,
+      "exact_zeros": 1,
+      "max_abs_u_fine": 8.722756563368588e-06,
+      "max_abs_u_coarse": 8.179981308545526e-06
+    }
+  ],
+  "fd_all_steps": [
+    0.001,
+    0.0003,
+    0.0001,
+    3e-05
+  ],
+  "fd_successive_relative_inf": [
+    6.794881760947215e-08,
+    5.973523726995161e-09,
+    6.794883071276258e-10
+  ]
+}

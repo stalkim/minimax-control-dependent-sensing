@@ -1,0 +1,23 @@
+{
+  "scope": "Explicit annotation of inherited reference metadata; no raw result or frozen manifest was changed",
+  "authoritative_current_run": {
+    "control_steps": 720,
+    "tail_start_state_index": 648,
+    "tail_terminal_state_index": 720,
+    "tail_state_samples": 73,
+    "delta": 0.0,
+    "equivalent_old_cyclic_blocks": 20
+  },
+  "inherited_unused_reference_fields": {
+    "design.blocks": {
+      "saved_value": 12,
+      "meaning": "Number of blocks in the earlier run_vector_v2 reference, not in this performance study",
+      "used_by_current_runner": false
+    },
+    "design.delta_passive": {
+      "meaning": "Passive sensing gain retained from the earlier reference design; every current case has delta=0",
+      "used_by_current_runner": false
+    }
+  },
+  "verification": "Current execution length uses STEPS=720 and design.steps; the finite tail uses TAIL_STEPS=72 and design.tail_start=648. CyclicController is constructed with delta=0 and the floor measurement is y=u*C*x+e."
+}

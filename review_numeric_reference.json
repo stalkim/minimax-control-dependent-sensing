@@ -1,0 +1,237 @@
+{
+  "Q": 1.2300215764783906,
+  "L": 16815.05666083568,
+  "d0": 116.92107580106584,
+  "observer_multiplier": 4.807989822623068,
+  "svd": {
+    "Gamma": {
+      "rank": 4,
+      "smin": 0.0681897140719827,
+      "smax": 119.81518320852751,
+      "cutoff": 8.513380806258476e-13
+    },
+    "O": {
+      "rank": 4,
+      "smin": 0.32996743633121045,
+      "smax": 2.2023031952569627,
+      "cutoff": 3.912076343327731e-15
+    }
+  },
+  "epsilon_common": 3.493226826151829e-09,
+  "root_robust_constraints_state_input_floor": [
+    0.0007494244640072817,
+    0.012037566157537066,
+    0.2079871291105262
+  ],
+  "all_lower_coefficient": 0.5418048223737428,
+  "observer_upper_coefficient": 14.88642356341813,
+  "cyclic_pair_coefficient": 273.15032243831456,
+  "cyclic_upper_coefficient": 287.6308919607528,
+  "periodic_error": [
+    [
+      [
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        -1.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    [
+      [
+        -0.0,
+        1.0
+      ],
+      [
+        -0.0,
+        1.0
+      ],
+      [
+        -0.0,
+        -1.0
+      ],
+      [
+        -0.0,
+        -1.0
+      ]
+    ]
+  ],
+  "phase_zero_based": 9,
+  "pair_peak_predicted": 0.016144147277772098,
+  "pair_peaks_by_step": [
+    0.01614414727920958,
+    0.016144147277664347,
+    0.016144147277666162
+  ],
+  "max_pair_absolute_difference": 1.4374820778151332e-12,
+  "pair_ratio_rhs": 18.348955427383757,
+  "upper_to_lower_observer": 27.475620276316615,
+  "common_input_bounds_cyclic": [
+    0.5540729277172203,
+    0.04799868405904503
+  ],
+  "common_input_bound_observer": 0.6834149527791871,
+  "nominal_observer_peak_upper": 0.20119927230028248,
+  "nominal_initial_input_term": 0.6820661137942321,
+  "robust_initial_input_term": 0.7032191152571314,
+  "common_cyclic_startup_state_bound": 0.24458495407589428,
+  "max_relative_model_tail_gap": 0.000220567530774718,
+  "matched_lower_ratios_cyclic_floor": [
+    504.16146959199614,
+    4.953904034823578
+  ],
+  "cyclic_noise_over_gain_at_cap": 5.054993373764562e-07,
+  "paired_command_effort": {
+    "cyclic": {
+      "case": "matched_e0_angle_plus_alternating_0_cyclic_linear_nominal",
+      "startup_peak": 0.3696639362425807,
+      "tail_rms": 0.007437757723280036,
+      "tail_mean_abs_du": 0.002603837727109271
+    },
+    "floor": {
+      "case": "matched_e0_angle_plus_alternating_0_floor_linear_nominal",
+      "startup_peak": 0.646526200455588,
+      "tail_rms": 0.00031568952286690756,
+      "tail_mean_abs_du": 0.000340334142056226
+    }
+  },
+  "observed_nominal_linear_cyclic_peak": 0.17901623412112386,
+  "observed_followup_state_peak": 0.1888346194121311,
+  "revised_first_study_curves": [
+    {
+      "epsilon": 3.493226826151829e-09,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 3.2022575591812385e-05,
+      "linear_cyclic_upper": 0.017
+    },
+    {
+      "epsilon": 3.493226826151829e-09,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 1.0626327382055928e-05,
+      "linear_cyclic_upper": 0.01615
+    },
+    {
+      "epsilon": 1.104655315424082e-09,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 1.8007617594307904e-05,
+      "linear_cyclic_upper": 0.009559802528235935
+    },
+    {
+      "epsilon": 1.104655315424082e-09,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 3.6232816276000645e-06,
+      "linear_cyclic_upper": 0.008709802528235935
+    },
+    {
+      "epsilon": 3.493226826151829e-10,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 1.012642754150415e-05,
+      "linear_cyclic_upper": 0.005375872022286246
+    },
+    {
+      "epsilon": 3.493226826151829e-10,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 1.1779675537817258e-06,
+      "linear_cyclic_upper": 0.004525872022286246
+    },
+    {
+      "epsilon": 1.1046553154240818e-10,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 5.694508683133494e-06,
+      "linear_cyclic_upper": 0.003023074997066169
+    },
+    {
+      "epsilon": 1.1046553154240818e-10,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 3.7596980103866416e-07,
+      "linear_cyclic_upper": 0.002173074997066169
+    },
+    {
+      "epsilon": 3.493226826151829e-11,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 3.202257559181238e-06,
+      "linear_cyclic_upper": 0.0017000000000000001
+    },
+    {
+      "epsilon": 3.493226826151829e-11,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 1.1924702819480017e-07,
+      "linear_cyclic_upper": 0.0008500000000000002
+    },
+    {
+      "epsilon": 1.104655315424082e-11,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 1.8007617594307904e-06,
+      "linear_cyclic_upper": 0.0009559802528235936
+    },
+    {
+      "epsilon": 1.104655315424082e-11,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 3.77449949478015e-08,
+      "linear_cyclic_upper": 0.0002687936011143123
+    },
+    {
+      "epsilon": 3.493226826151829e-12,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 1.0126427541504152e-06,
+      "linear_cyclic_upper": 0.0005375872022286245
+    },
+    {
+      "epsilon": 3.493226826151829e-12,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 1.1939601735266736e-08,
+      "linear_cyclic_upper": 8.500000000000002e-05
+    },
+    {
+      "epsilon": 1.104655315424082e-12,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 5.694508683133494e-07,
+      "linear_cyclic_upper": 0.00030230749970661694
+    },
+    {
+      "epsilon": 1.104655315424082e-12,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 3.775992498083773e-09,
+      "linear_cyclic_upper": 2.6879360111431232e-05
+    },
+    {
+      "epsilon": 3.4932268261518284e-13,
+      "delta": 0.0,
+      "mode": "active",
+      "all_policy_lower": 3.2022575591812385e-07,
+      "linear_cyclic_upper": 0.00017
+    },
+    {
+      "epsilon": 3.4932268261518284e-13,
+      "delta": 0.0006910447883634609,
+      "mode": "passive",
+      "all_policy_lower": 1.1941095725688107e-09,
+      "linear_cyclic_upper": 8.5e-06
+    }
+  ]
+}
