@@ -262,6 +262,7 @@ def verify(path):
         r["det_" + s] = determinant(eye(4) * interval(s) - A)
     check((r["det_1.21"] * r["det_1.22"]).hi < 0, "no sign change")
     r.update(cyclic(A, b, C, X, eps.sqrt(), d0))
+    r["cyclic_upper"] = r["Q"] * d0 + r["L"] / d0
     # The cyclic cap halves sqrt(epsilon) after imposing the radius bound X.
     check((X.sq() / (16 * r["Q"] * r["L"])).hi < eps.lo, "analytical cap")
     r.update(observer(A, b, C, K, L, X, eps.sqrt(), df))
@@ -273,6 +274,7 @@ def verify(path):
         ("recurrent", "0.56"),
         ("observer_input", "0.69"),
         ("Kx", "15"),
+        ("cyclic_upper", "288"),
     ]:
         check(r[k].hi < interval(limit).lo, "upper bound on " + k)
     check(r["c_pair"].lo > interval(273).hi, "periodic lower bound")

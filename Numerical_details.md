@@ -45,9 +45,15 @@ The first experiment starts at the origin or on one of the eight signed coordina
 
 For the linear disturbance tests we add a vector of length $a\|x_t\|_2+w$ along the predicted next state. At a zero prediction it points along the positive pole-angle axis.
 
-## Interpreting the comparison
+## Reading the figures
 
-The [interval calculation](verify_comparison.py) treats the stored matrices as exact binary64 values. An alternating pair of angle-error blocks forces a recurring excursion in the cyclic policy. The observer upper bound applies to every admissible error sequence. Their ratio gives a strict lower bound of 18.2 for the two mathematical policies on the nominal linear model.
+**Figure 1.** Each peak is the maximum over 54 trials and the final two blocks. Below the vertical line the passive channel lets the controller switch off the probe. Dividing the active peak by the passive peak shows the effect on each model.
+
+**Figure 2.** One positive initial tilt and alternating cart-position error at the threshold. On the left both models use active sensing. On the right both sensors run in MuJoCo. The right command scale is multiplied by 1,000.
+
+**Figure 3.** The [interval calculation](verify_comparison.py) bounds the two worst-case radii on the nominal linear plant. In units of $\sqrt{\varepsilon}$, the observer radius lies between 0 and 15 and the cyclic radius between 273 and 288. The cyclic-to-observer ratio therefore exceeds 18.2.
+
+Panel (b) compares finite peaks. For each controller, plant and noise level, take the maximum over all 18 matched trials. Repeat after excluding the two-block error for all three starting states, leaving 15 trials. Panel (c) holds the observer design fixed and varies the process disturbance. The robust bounds apply to the entire class.
 
 The [paper bounds](reference_tables/bounds.json) use the factor $\lambda^2$ implied by the measurement delay. The original run summaries retain the earlier $\lambda$ formula. This difference affects only the analytical lower curves. The plotting code recomputes them from the plant.
 
