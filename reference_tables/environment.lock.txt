@@ -12,8 +12,6 @@ fonttools==4.65.0
 fsspec==2026.9.0
 glfw==2.11.0
 idna==3.21
-imageio==2.37.0
-imageio-ffmpeg==0.6.0
 importlib_resources==7.1.0
 kiwisolver==1.5.1
 labmaze==1.0.6

@@ -1,274 +1,333 @@
-"""Frozen paired linear/MuJoCo study, with sentinel-first failure retention."""
-from __future__ import annotations
+"""Run the cyclic controller with active and passive-assisted sensing."""
 
 import argparse
 import csv
-import hashlib
 import itertools
 import json
 from pathlib import Path
-import time
 
 import numpy as np
-
 from model import CartpolePlant
-from vector_cyclic import build_maps, CyclicController, all_policy_lower_bound
+from vector_cyclic import CyclicController, all_policy_curve, build_maps
 
-ERRORS=("zero","constant_0","constant_1","alternating_0","alternating_1","witness")
-MODES=("active","passive")
-PLANTS=("linear","mujoco")
-
-
-def write_json(path,data):
-    path.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n")
+ERRORS = ("zero", "constant_0", "constant_1", "alternating_0", "alternating_1", "witness")
+MODES = ("active", "passive")
+PLANTS = ("linear", "mujoco")
 
 
-def write_csv(path,rows):
-    if not rows:
-        return
-    with path.open("w",newline="") as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(rows[0]))
+def write_json(path, data):
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+
+
+def write_csv(path, rows):
+    with path.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
 
 
-def error_at(kind,step,maps,epsilon,witness):
-    if kind=="witness":
-        phase=step%maps.N
-        return epsilon*witness[(step//maps.N)%2,phase] if phase<maps.n else np.zeros(maps.d)
-    error=np.zeros(maps.d)
-    if kind!="zero":
-        error[int(kind[-1])]=epsilon*((-1.0)**step if kind.startswith("alternating") else 1.0)
+def error_at(kind, step, maps, epsilon, witness):
+    if kind == "witness":
+        block, phase = divmod(step, maps.N)
+        return epsilon * witness[block % 2, phase] if phase < maps.n else np.zeros(maps.d)
+    error = np.zeros(maps.d)
+    if kind != "zero":
+        sign = (-1.0) ** step if kind.startswith("alternating") else 1.0
+        error[int(kind[-1])] = epsilon * sign
     return error
 
 
-def one_case(maps,scale,plant,kind,initial,epsilon,delta,alpha,noise_id,witness,blocks):
-    """Truth is confined to this plant driver; controller sees command/observe."""
-    controller=CyclicController(maps,alpha,delta)
-    steps=blocks*maps.N
-    states=np.full((steps+1,4),np.nan)
-    commands=np.full(steps,np.nan)
-    observations=np.full((steps,2),np.nan)
-    errors=np.full((steps,2),np.nan)
-    residuals=np.full(steps,np.nan)
-    native_max_position=np.full(steps,np.nan)
-    native_max_angle=np.full(steps,np.nan)
-    native_limit_events=np.zeros(steps,dtype=int)
-    z=initial.copy()
-    states[0]=z
-    if kind=="mujoco":
-        plant.reset(scale*z)
-    status,reason,finished="PASS","",0
-    partial_native_steps=0
-    for step in range(steps):
-        try:
-            u=controller.command()
-            if not np.isfinite(u) or abs(u)>1:
-                status,reason="FAIL_INPUT",f"command {u:.17g} outside source bounds"
-                break
-            e=error_at(noise_id,step,maps,epsilon,witness)
-            if np.linalg.norm(e)>epsilon*(1+1e-12):
-                raise ValueError("error generator violated its ball")
-            y=(delta+u)*(maps.C@z)+e
-            controller.observe(y)
-            predicted=maps.A@z+maps.b*u
-            native_failure=None
-            if kind=="linear":
-                next_z=predicted
-            else:
-                # Exactly the same held command and unchanged native integrator.
-                # Read native endpoints to detect intermediate limit activation.
-                plant.physics.set_control(np.array([u]))
-                positions,angles=[],[]
-                for _ in range(plant.substeps):
-                    plant.physics.step(nstep=1)
-                    positions.append(abs(float(plant.physics.data.qpos[0])))
-                    angles.append(abs(float(plant.physics.data.qpos[1])))
-                    native_limit_events[step]+=int(plant.physics.data.nefc>0)
-                    if positions[-1]>=1.8 or angles[-1]>=np.pi/2 or native_limit_events[step]:
-                        native_failure=("FAIL_NATIVE_DOMAIN","rail constraint or upright chart left at native endpoint")
-                        break
-                    if np.any(plant.physics.data.warning.number):
-                        native_failure=("FAIL_SIMULATOR_WARNING","MuJoCo warning counter incremented")
-                        break
-                next_z=plant.state()/scale
-                native_max_position[step]=max(positions)
-                native_max_angle[step]=max(angles)
-                if native_failure and len(positions)<plant.substeps:
-                    partial_native_steps=len(positions)
-            commands[step],observations[step],errors[step]=u,y,e
-            residuals[step]=np.linalg.norm(next_z-predicted)
-            states[step+1]=next_z
-            finished=step+1
-            z=next_z
-            if native_failure:
-                status,reason=native_failure
-                break
-            if not np.all(np.isfinite(z)):
-                status,reason="FAIL_NONFINITE","nonfinite state"
-                break
-            if abs(z[0]*scale[0])>=1.8 or abs(z[1])>=np.pi/2:
-                status,reason="FAIL_DOMAIN","rail threshold or upright chart left"
-                break
-            if kind=="mujoco" and np.any(plant.physics.data.warning.number):
-                status,reason="FAIL_SIMULATOR_WARNING","MuJoCo warning counter incremented"
-                break
-        except (ValueError,FloatingPointError,RuntimeError) as exc:
-            status,reason="FAIL_EXCEPTION",str(exc)
-            break
-    tail_start=(blocks-2)*maps.N
-    norms=np.linalg.norm(states[:finished+1],axis=1)
-    finite_norms=norms[np.isfinite(norms)]
-    finite_residuals=residuals[:finished][np.isfinite(residuals[:finished])]
-    finite_native_positions=native_max_position[np.isfinite(native_max_position)]
-    finite_native_angles=native_max_angle[np.isfinite(native_max_angle)]
-    metrics={"status":status,"reason":reason,"completed_steps":finished,
-             "tail_peak":float(norms[tail_start:].max()) if status=="PASS" else "",
-             "max_state":float(finite_norms.max()) if finite_norms.size else "",
-             "max_input":float(np.max(np.abs(commands[:finished]))) if finished else 0.0,
-             "max_model_residual":float(finite_residuals.max()) if finite_residuals.size else 0.0,
-             "tail_model_residual":float(np.max(residuals[tail_start:])) if status=="PASS" else "",
-             "native_limit_events":int(native_limit_events.sum()),
-             "native_max_position":float(finite_native_positions.max()) if finite_native_positions.size else "",
-             "native_max_angle":float(finite_native_angles.max()) if finite_native_angles.size else "",
-             "partial_native_steps":partial_native_steps}
-    arrays={"states":states,"commands":commands,"observations":observations,
-            "errors":errors,"model_residuals":residuals,
-            "native_max_position":native_max_position,"native_max_angle":native_max_angle,
-            "native_limit_events":native_limit_events}
-    return metrics,arrays
+def disturbance(predicted, state, a, w):
+    amplitude = a * np.linalg.norm(state) + w
+    norm = np.linalg.norm(predicted)
+    if norm > 0:
+        return amplitude * predicted / norm
+    result = np.zeros_like(state)
+    result[1] = amplitude
+    return result
+
+
+def check_state(physical):
+    if not np.all(np.isfinite(physical)):
+        raise ValueError("nonfinite state")
+    if abs(physical[0]) >= 1.8 or abs(physical[1]) >= np.pi / 2:
+        raise ValueError("cart rail or upright angle limit reached")
+
+
+def native_step(plant, command):
+    """Hold the command and inspect every native integration endpoint."""
+    physics = plant.physics
+    physics.set_control(np.array([command]))
+    max_position = max_angle = 0.0
+    for substep in range(1, plant.substeps + 1):
+        physics.step(nstep=1)
+        physical = plant.state()
+        check_state(physical)
+        limits = int(physics.data.nefc > 0)
+        warnings = int(np.sum(physics.data.warning.number))
+        if limits or warnings:
+            raise RuntimeError("MuJoCo constraint or warning during command")
+        max_position = max(max_position, abs(physical[0]))
+        max_angle = max(max_angle, abs(physical[1]))
+    return physical, max_position, max_angle, limits, warnings, substep
+
+
+def simulate(
+    maps,
+    scale,
+    plant,
+    controller,
+    kind,
+    initial,
+    epsilon,
+    noise_id,
+    witness,
+    steps,
+    tail_steps,
+    *,
+    delta=0.0,
+    a=0.0,
+    w=0.0,
+    record_process=False,
+):
+    """The controller chooses u before receiving the current measurement."""
+    states = np.empty((steps + 1, maps.n))
+    commands = np.empty(steps)
+    errors = np.empty((steps, maps.d))
+    observations = np.empty_like(errors)
+    residuals = np.empty(steps)
+    positions = np.full(steps, np.nan)
+    angles = np.full(steps, np.nan)
+    process = np.zeros((steps, maps.n))
+    predictions = np.empty_like(process)
+    limits = np.zeros(steps, dtype=int)
+    warnings = np.zeros(steps, dtype=int)
+    completed = np.zeros(steps, dtype=int)
+    nonlinear = kind == "mujoco"
+    if nonlinear:
+        if a or w:
+            raise ValueError("external disturbances apply only to the linear model")
+        plant.reset(scale * initial)
+    states[0] = initial
+
+    for t in range(steps):
+        state = states[t]
+        u = controller.command()
+        if not np.isfinite(u) or abs(u) > 1:
+            raise ValueError(f"step {t}: inadmissible command {u}")
+        error = error_at(noise_id, t, maps, epsilon, witness)
+        if not np.linalg.norm(error) <= epsilon * (1 + 1e-12):
+            raise ValueError(f"step {t}: measurement error outside its ball")
+        y = (delta + u) * (maps.C @ state) + error
+        controller.observe(y)
+        commands[t], errors[t], observations[t] = u, error, y
+        predicted = maps.A @ state + maps.b * u
+        predictions[t] = predicted
+        if nonlinear:
+            physical, positions[t], angles[t], limits[t], warnings[t], completed[t] = native_step(
+                plant, u
+            )
+            states[t + 1] = physical / scale
+        else:
+            if record_process or a or w:
+                process[t] = disturbance(predicted, state, a, w)
+            states[t + 1] = predicted + process[t]
+            check_state(states[t + 1] * scale)
+        residuals[t] = np.linalg.norm(states[t + 1] - predicted)
+
+    start = steps - tail_steps
+    norms = np.linalg.norm(states, axis=1)
+    arrays = {
+        "states": states,
+        "commands": commands,
+        "observations": observations,
+        "errors": errors,
+        "model_residuals": residuals,
+        "native_max_position": positions,
+        "native_max_angle": angles,
+        "native_limit_events": limits,
+    }
+    metrics = {
+        "status": "PASS",
+        "reason": "",
+        "completed_steps": steps,
+        "tail_peak": norms[start:].max(),
+        "max_state": norms.max(),
+        "max_input": np.abs(commands).max(),
+        "max_model_residual": residuals.max(),
+        "tail_model_residual": residuals[start:].max(),
+        "native_limit_events": int(limits.sum()),
+        "native_max_position": positions.max() if nonlinear else "",
+        "native_max_angle": angles.max() if nonlinear else "",
+    }
+    if record_process:
+        process_norm = np.linalg.norm(process, axis=1)
+        arrays.update(
+            actual_disturbance=process,
+            total_residual_vectors=states[1:] - predictions,
+            native_warning_count=warnings,
+            native_steps_completed=completed,
+            command_applied=np.isfinite(commands),
+        )
+        metrics.update(
+            attempted_steps=steps,
+            partial_native_steps=0,
+            native_warning_count=int(warnings.max()),
+            max_disturbance=process_norm.max(),
+            tail_disturbance=process_norm[start:].max(),
+        )
+    return metrics, arrays
+
+
+def prepare(admission):
+    choice = admission["selected"]
+    model = admission["models"][str(choice["dt"])]
+    A, b, C, scale = (np.asarray(model[key]) for key in ("A", "b", "C", "scale"))
+    maps = build_maps(A, b, C, choice["H"])
+    levels = choice["epsilon_top"] * 10.0 ** (-np.arange(9) / 2)
+    passive = float(np.sqrt(maps.L * levels[4] / maps.Q))
+    X = admission["initial_radius"]
+    design = {
+        "dt": choice["dt"],
+        "H": maps.H,
+        "N": maps.N,
+        "n": maps.n,
+        "d": maps.d,
+        "X": X,
+        "U": 1.0,
+        "epsilon_top": choice["epsilon_top"],
+        "delta_passive": passive,
+        "state_scale": scale.tolist(),
+        "output": choice["output"],
+        "noise_levels": levels.tolist(),
+        "blocks": 12,
+        "Q": maps.Q,
+        "L": maps.L,
+        "A": model["A"],
+        "b": model["b"],
+        "C": model["C"],
+    }
+    bounds, witnesses = {}, {}
+    for k, eps in enumerate(levels):
+        for mode in MODES:
+            delta = 0.0 if mode == "active" else passive
+            alpha = maps.bound_optimal_alpha(eps, delta)
+            ib = maps.input_bounds(X, alpha, eps, delta)
+            if not ib.admissible(design["U"]):
+                raise ValueError("cyclic design exceeds input limit")
+            witness = maps.feasible_witness(alpha, eps, delta)
+            witnesses[k, mode] = witness.vector.reshape(2, maps.n, maps.d)
+            bounds[k, mode] = {
+                "epsilon": float(eps),
+                "mode": mode,
+                "alpha": alpha,
+                "delta": delta,
+                "I0": ib.I0,
+                "Ir": ib.Ir,
+                "lower_bound": float(all_policy_curve(design, eps, delta)),
+                "upper_bound": maps.upper_bound(alpha, eps, delta),
+                "witness_radius": witness.radius_feasible,
+                "witness_phase": int(witness.phase),
+                "witness_vector": witness.vector.tolist(),
+                "witness_converged": bool(witness.converged),
+            }
+    return design, maps, scale, bounds, witnesses
+
+
+def summarize(rows, bounds):
+    summary = []
+    for (k, mode), bound in bounds.items():
+        for kind in PLANTS:
+            group = [
+                r for r in rows if (r["noise_index"], r["mode"], r["plant"]) == (k, mode, kind)
+            ]
+            if not group:
+                continue
+            summary.append(
+                {
+                    "epsilon": bound["epsilon"],
+                    "mode": mode,
+                    "plant": kind,
+                    "case_count": len(group),
+                    "failures": 0,
+                    "tail_peak": max(r["tail_peak"] for r in group),
+                    "max_input": max(r["max_input"] for r in group),
+                    "max_model_residual": max(r["max_model_residual"] for r in group),
+                    **{
+                        name: bound[name] if kind == "linear" else ""
+                        for name in ("lower_bound", "upper_bound", "witness_radius")
+                    },
+                }
+            )
+    return summary
 
 
 def main():
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--admission",type=Path,required=True)
-    parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--sentinel-only",action="store_true")
-    args=parser.parse_args()
-    if args.output.exists():
-        raise FileExistsError(args.output)
-    admission=json.loads(args.admission.read_text())
-    choice=admission["selected"]
-    if choice is None:
-        raise ValueError("missing admitted design")
-    model=admission["models"][str(choice["dt"]) ]
-    A,b,C,scale=(np.asarray(model[key]) for key in ("A","b","C","scale"))
-    maps=build_maps(A,b,C,choice["H"])
-    eps_top=choice["epsilon_top"]
-    epsilon_levels=eps_top*10.0**(-np.arange(9)/2)
-    delta_passive=float(np.sqrt(maps.L*epsilon_levels[4]/maps.Q))
-    X=float(admission["initial_radius"])
-    blocks=12
-    design={"dt":choice["dt"],"H":maps.H,"N":maps.N,"n":maps.n,"d":maps.d,
-            "X":X,"U":1.0,"epsilon_top":eps_top,"delta_passive":delta_passive,
-            "state_scale":scale.tolist(),"output":choice["output"],
-            "noise_levels":epsilon_levels.tolist(),"blocks":blocks,"Q":maps.Q,"L":maps.L,
-            "A":A.tolist(),"b":b.tolist(),"C":C.tolist()}
-    bounds,witnesses,policies={},{},{}
-    for k,eps in enumerate(epsilon_levels):
-        for mode in MODES:
-            delta=0.0 if mode=="active" else delta_passive
-            alpha=maps.bound_optimal_alpha(eps,delta)
-            ib=maps.input_bounds(X,alpha,eps,delta)
-            if ib.I0>1 or ib.Ir>1:
-                raise ValueError("frozen passive/active design did not meet input certificate")
-            low=all_policy_lower_bound(A,b,C,eps,delta)
-            witness=maps.feasible_witness(alpha,eps,delta)
-            witnesses[k,mode]=witness.vector.reshape(2,maps.n,maps.d)
-            policies[k,mode]=(delta,alpha)
-            bounds[k,mode]={"epsilon":float(eps),"mode":mode,"alpha":alpha,"delta":delta,
-                           "I0":ib.I0,"Ir":ib.Ir,"lower_bound":low.bound,
-                           "upper_bound":maps.upper_bound(alpha,eps,delta),
-                           "witness_radius":witness.radius_feasible,"witness_phase":int(witness.phase),
-                           "witness_vector":witness.vector.tolist(),
-                           "witness_converged":bool(witness.converged)}
-    initials=[np.zeros(4)]
-    initial_ids=["zero"]
-    for axis in range(4):
-        for sign in (1,-1):
-            initials.append(sign*X*np.eye(4)[axis])
-            initial_ids.append(f"axis{axis}_{'plus' if sign==1 else 'minus'}")
-    cases=list(itertools.product(range(9),range(9),ERRORS,MODES,PLANTS))
-    def sentinel(case):
-        k,i,_,_,_=case
-        return k in (0,8) and i in (3,4)
-    cases.sort(key=lambda case:not sentinel(case))
-    sentinel_count=sum(sentinel(c) for c in cases)
-    if args.sentinel_only:
-        cases=[c for c in cases if sentinel(c)]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--admission", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    design, maps, scale, bounds, witnesses = prepare(json.loads(args.admission.read_text()))
+    plant = CartpolePlant(design["dt"])
     args.output.mkdir(parents=True)
-    (args.output/"trajectories").mkdir()
-    base=Path(__file__).parent
-    source_names=("run.py","model.py","vector_cyclic.py","cyclic.py","admit_vector.py",
-                  "protocol.md","amendment_vector_20260923.md")
-    plant=CartpolePlant(choice["dt"])
-    manifest={"status":"DESIGN_FROZEN_BEFORE_TRAJECTORIES","design":design,
-              "source":plant.source_metadata(),"admission_path":str(args.admission),
-              "source_sha256":{name:hashlib.sha256((base/name).read_bytes()).hexdigest() for name in source_names},
-              "admission_sha256":hashlib.sha256(args.admission.read_bytes()).hexdigest(),
-              "planned_cases":len(cases),"sentinel_cases":sentinel_count,"bounds":list(bounds.values()),
-              "showcase":{"noise_index":4,"initial_id":"axis1_plus","noise_id":"alternating_0"},
-              "tail_definition":"last two complete blocks, including the terminal state; not a limsup",
-              "scope":"fixed-coefficient linear surrogate and nonlinear transfer, simulation only"}
-    write_json(args.output/"manifest.json",manifest)
-    rows,traces=[],[]
-    started=time.monotonic()
-    for index,(k,i,noise_id,mode,kind) in enumerate(cases):
-        eps=float(epsilon_levels[k])
-        delta,alpha=policies[k,mode]
-        case_id=f"e{k}_{initial_ids[i]}_{noise_id}_{mode}_{kind}"
-        metrics,arrays=one_case(maps,scale,plant,kind,initials[i],eps,delta,alpha,
-                               noise_id,witnesses[k,mode],blocks)
-        row={"case_id":case_id,"plant":kind,"mode":mode,"noise_index":k,"epsilon":eps,
-             "initial_id":initial_ids[i],"noise_id":noise_id,"sentinel":sentinel(cases[index]),**metrics}
-        rows.append(row)
-        np.savez_compressed(args.output/"trajectories"/(case_id+".npz"),**arrays)
-        if k==4 and i==3 and noise_id=="alternating_0":
-            for step,u in enumerate(arrays["commands"]):
-                if not np.isfinite(u):
-                    break
-                x=arrays["states"][step]*scale
-                traces.append({"case_id":case_id,"plant":kind,"mode":mode,"epsilon":eps,
-                               "noise_id":noise_id,"step":step,"time":step*choice["dt"],
-                               **{f"x{j}":float(x[j]) for j in range(4)},
-                               "state_norm":float(np.linalg.norm(arrays["states"][step])),
-                               "u":float(u),"gain":float(delta+u),
-                               "phase":"probe" if step%maps.N<maps.n else "steer"})
-        if (index+1)%24==0:
-            print(f"Completed {index+1}/{len(cases)}; failures={sum(r['status']!='PASS' for r in rows)}",flush=True)
-            write_csv(args.output/"cases.csv",rows)
-        if index+1==sentinel_count and any(r["status"]!="PASS" for r in rows):
-            manifest["status"]="STOPPED_SENTINEL_FAILURE"
-            break
-        if time.monotonic()-started>600:
-            manifest["status"]="STOPPED_BUDGET"
-            break
-    else:
-        manifest["status"]="COMPLETED_SENTINELS" if args.sentinel_only else "COMPLETED"
-    write_csv(args.output/"cases.csv",rows)
-    write_csv(args.output/"traces.csv",traces)
-    summary=[]
-    for k,eps in enumerate(epsilon_levels):
-        for mode,kind in itertools.product(MODES,PLANTS):
-            group=[r for r in rows if r["noise_index"]==k and r["mode"]==mode and r["plant"]==kind]
-            if not group:
-                continue
-            passed=[r for r in group if r["status"]=="PASS"]
-            summary.append({"epsilon":float(eps),"mode":mode,"plant":kind,
-                            "tail_peak":max((r["tail_peak"] for r in passed),default=""),
-                            "max_input":max(r["max_input"] for r in group),
-                            "failures":len(group)-len(passed),"case_count":len(group),
-                            "lower_bound":bounds[k,mode]["lower_bound"] if kind=="linear" else "",
-                            "cyclic_radius":"",
-                            "upper_bound":bounds[k,mode]["upper_bound"] if kind=="linear" else "",
-                            "witness_radius":bounds[k,mode]["witness_radius"] if kind=="linear" else "",
-                            "max_model_residual":max(r["max_model_residual"] for r in group)})
-    write_csv(args.output/"summary.csv",summary)
-    manifest.update(completed_cases=len(rows),failures=sum(r["status"]!="PASS" for r in rows),
-                    elapsed_seconds=time.monotonic()-started)
-    write_json(args.output/"manifest.json",manifest)
-    print(json.dumps({k:manifest[k] for k in ("status","completed_cases","failures","elapsed_seconds")},indent=2))
+    (args.output / "trajectories").mkdir()
+    initials = {"zero": np.zeros(maps.n)}
+    for axis, vector in enumerate(design["X"] * np.eye(maps.n)):
+        initials[f"axis{axis}_plus"] = vector
+        initials[f"axis{axis}_minus"] = -vector
+
+    rows = []
+    levels = range(len(design["noise_levels"]))
+    for k, initial_id, noise_id, mode, kind in itertools.product(
+        levels, initials, ERRORS, MODES, PLANTS
+    ):
+        sentinel = k in (0, 8) and initial_id.startswith("axis1_")
+        bound = bounds[k, mode]
+        case_id = f"e{k}_{initial_id}_{noise_id}_{mode}_{kind}"
+        controller = CyclicController(maps, bound["alpha"], bound["delta"])
+        metrics, arrays = simulate(
+            maps,
+            scale,
+            plant,
+            controller,
+            kind,
+            initials[initial_id],
+            bound["epsilon"],
+            noise_id,
+            witnesses[k, mode],
+            design["blocks"] * maps.N,
+            2 * maps.N,
+            delta=bound["delta"],
+        )
+        rows.append(
+            {
+                "case_id": case_id,
+                "plant": kind,
+                "mode": mode,
+                "noise_index": k,
+                "epsilon": bound["epsilon"],
+                "initial_id": initial_id,
+                "noise_id": noise_id,
+                "sentinel": sentinel,
+                **metrics,
+            }
+        )
+        np.savez_compressed(args.output / "trajectories" / f"{case_id}.npz", **arrays)
+
+    write_csv(args.output / "cases.csv", rows)
+    write_csv(args.output / "summary.csv", summarize(rows, bounds))
+    write_json(
+        args.output / "manifest.json",
+        {
+            "status": "COMPLETED",
+            "design": design,
+            "source": plant.source_metadata(),
+            "completed_cases": len(rows),
+            "failures": 0,
+            "bounds": list(bounds.values()),
+        },
+    )
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

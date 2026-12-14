@@ -1,5 +1,5 @@
 {
-  "scope": "Review sensitivity extension, nominal linear observer, fixed level/initial states/error samples for both designs. Each surrogate and its controller are built from the same step. No additional member of the archived grids.",
+  "scope": "Matched linear observer runs with identical initial states and errors at two differentiation steps.",
   "epsilon": 3.4932268261518284e-13,
   "step_fine": 3e-05,
   "step_alternate": 0.0001,

@@ -5,6 +5,5 @@ __pycache__/
 .DS_Store
 .env
 .env.*
-/review-saved/
-/review-full/
-/check.json
+/output/
+.ruff_cache/
