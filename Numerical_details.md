@@ -41,20 +41,31 @@ The bounds include the initial transient. We rounded them upwards after evaluati
 
 Each window includes both endpoints. In each directory, `cases.csv` links a trial to `trajectories/<case_id>.npz`. Each file contains states, commands, observations and errors. The maxima over groups of trials are in `summary.csv`.
 
-The first experiment starts at the origin or on one of the eight signed coordinate axes. The second uses the origin and two opposite initial tilts. Each starting point has six error histories. One is zero, four are constant or alternating errors on either channel, and one repeats a pair of blocks chosen for the cyclic controller. That last history has zero error during steering.
+The first experiment starts at the origin or on one of the eight signed coordinate axes. The second uses the origin and two opposite initial tilts. Each starting point has six error histories. One is zero, four are constant or alternating errors on either channel, and one repeats a pair of blocks selected numerically for the cyclic controller. This history uses both channels. The angle-only pattern in the proof of (61) is a separate analytical construction. Both set steering errors to zero.
 
 For the linear disturbance tests we add a vector of length $a\|x_t\|_2+w$ along the predicted next state. At a zero prediction it points along the positive pole-angle axis.
 
 ## Reading the figures
 
-**Figure 1.** Each peak is the maximum over 54 trials and the final two blocks. Below the vertical line the passive channel lets the controller switch off the probe. Dividing the active peak by the passive peak shows the effect on each model.
+**Figure 2.** In panel (a), set $r=\alpha/\alpha_\star$ with $\alpha_\star=\sqrt{L_{\rm cyc}\varepsilon/Q_{\rm cyc}}$ at zero passive gain. After dividing (59) by $Q_{\rm cyc}\alpha_\star$, the terms are $r$ and $1/r$. The plot describes the bound before the input test. In panel (b), each symbol is a linear peak over 54 trials and the final two blocks. At and below the switch a fixed passive gain permits observation without probing.
 
-**Figure 2.** One positive initial tilt and alternating cart-position error at the threshold. On the left both models use active sensing. On the right both sensors run in MuJoCo. The right command scale is multiplied by 1,000.
+**Figure 3.** The pole starts at a positive tilt and the cart-position error alternates at the switching threshold. The left panels compare the linear model and MuJoCo over the first four blocks. The right panels compare two sensors in MuJoCo over samples 360–396. The top row shows the state norm on a logarithmic scale. The bottom row shows the command divided by its limit, multiplied by 1,000 on the right. Each block starts with four measurements.
 
-**Figure 3.** The [interval calculation](verify_comparison.py) bounds the two worst-case radii on the nominal linear plant. In units of $\sqrt{\varepsilon}$, the observer radius lies between 0 and 15 and the cyclic radius between 273 and 288. The cyclic-to-observer ratio therefore exceeds 18.2.
+**Figure S1.** Panel (a) compares finite peaks at H = 32. For each controller, plant and noise level, take the maximum over all 18 matched trials. Repeat after excluding the selected two-block error for all three starting states, leaving 15 trials. Panel (b) holds the observer design fixed and varies the process disturbance. The robust bounds apply to the entire class.
 
-Panel (b) compares finite peaks. For each controller, plant and noise level, take the maximum over all 18 matched trials. Repeat after excluding the two-block error for all three starting states, leaving 15 trials. Panel (c) holds the observer design fixed and varies the process disturbance. The robust bounds apply to the entire class.
+**Figure S2.** Each integer horizon from 22 through 32 contributes a single point. Its vertical coordinate uses the larger of the phase-seven and phase-nine lower endpoints in [horizons.json](reference_tables/horizons.json), divided by the observer upper endpoint. This bound holds for every admissible constant probe. The horizontal coordinate is the larger of the two input upper bounds for the balanced probe at the common noise ceiling. Only the horizontal coordinate is specific to that probe. The last point is just inside the input limit. See [Tables S1 and S2](Cartpole_results.pdf).
 
-The [paper bounds](reference_tables/bounds.json) use the factor $\lambda^2$ implied by the measurement delay. The original run summaries retain the earlier $\lambda$ formula. This difference affects only the analytical lower curves. The plotting code recomputes them from the plant.
+The controller chooses the command before receiving the current output. This timing gives the factor $\lambda^2$ in the [analytical bounds](reference_tables/bounds.json) and in the cyclic [summary table](experiments/sensing_mujoco/results/run_vector_v2_20260923/summary.csv). The original run manifest is preserved for provenance. Its historical lower bounds use $\lambda$. The figures and the reported bounds are recomputed from the plant. The recorded states, commands and measured peaks are unchanged.
 
 Ten comparisons of the periodic peak in the first odd block missed the original numerical tolerance. The largest absolute deviation was below 3 × 10⁻¹². Changing the [differentiation step](reference_tables/finite_differences.csv) changed command signs in nine of 18 trials at the smallest common noise level. The [group peak](reference_tables/sensitivity.json) increased by about 7%.
+
+## Steering horizons in Proposition 10
+
+For the fixed 50 ms model, [verify_horizons.py](verify_horizons.py) reads the same [matrices](reference_tables/selected_model.json) as the nominal comparison. It recomputes the pseudoinverses using Gram matrices for each horizon from 4 through 42. Each of four probes uses the same positive amplitude in all blocks. The steering sequence has minimum Euclidean norm for cancellation of the estimated state.
+
+- Through 21 steps, even the initial-state contribution alone can exceed the unit input limit.
+- At 22 steps the angle-only error at phase seven forces a normalized radius above 143.5 for every admissible amplitude. Balancing the upper bound gives a normalized radius below 145 and a maximum command below 0.999.
+- From 23 through 42, the same phase gives a lower bound above 150. For 32 steps, phase nine gives a stronger bound above 273.
+- From 43 onwards the eigenvector argument in Section 9.4 applies. Its threshold uses the four-step forced response norm and the bracket for the unstable eigenvalue. The final inequality is monotone in the horizon.
+
+The [interval results](reference_tables/horizons.json) include the indices used in Table S2. Upper bounds use a noise ceiling of 3.494e-9, slightly above the common maximum. The values in the paper have been rounded outwards. The archived variable `d0` is the probe multiplier denoted by d_cyc in the paper. All simulations in Figures 2, 3 and S1 retain the original horizon of 32 wherever the cyclic policy is used.

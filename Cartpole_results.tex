@@ -1,0 +1,133 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cart-pole simulations and controller comparisons},pdfauthor={Stanislav Kim and Anton Pyrkin}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\begin{document}
+{\large\bfseries Minimax Regulation Limits with Control-Dependent Sensing}\\
+Stanislav Kim and Anton Pyrkin
+
+\section*{Cart-pole simulations}
+\includegraphics[width=\linewidth]{figures/cartpole_trials.pdf}
+
+\textbf{Figure S1.} (a) Ratio $P_{\rm cyc}/P_{\rm obs}$ of peak state norms
+for the cyclic policy ($H=32$) and the observer, with and without the
+selected two-channel history. Lines show the linear plant and symbols
+show MuJoCo. (b) Observer peaks on the linear plant with
+$a=a_{\rm test}$ (lines) and $a=0$ (symbols). The black curves bound
+the full uncertainty class. Both panels use states $x_{648},\ldots,x_{720}$
+and commands $u_{648},\ldots,u_{719}$.
+
+\paragraph{Sampling windows.}
+The active and passive sensor comparison in Figure 2 uses 54 trials
+per sensor, model and noise level. Each of the 1,944 trials has 432
+transitions. Peaks are taken over $x_{360},\ldots,x_{432}$ with commands
+$u_{360},\ldots,u_{431}$. The largest difference of corresponding
+linear and MuJoCo group maxima is below $0.03\%$ of the linear maximum.
+
+\paragraph{Matched trials.}
+The second experiment consists of 648 matched runs, 360 linear trials
+with varying disturbance budgets and 90 further nominal MuJoCo trials.
+Each peak in panel (a) is the maximum over three initial states and six
+error histories, or over 15 trials after omitting the selected history. The angle-only sequence
+from (61) is absent from both sets. For a positive tilt and alternating
+cart-position error at $\varepsilon_{\max}$, the cyclic and observer
+peak commands on the linear plant were about 0.37 and 0.65 over
+$t=0,\ldots,35$. Over the final two blocks the corresponding RMS
+commands were $7.4\times10^{-3}$ and $3.2\times10^{-4}$.
+
+\paragraph{Process disturbances.}
+In panel (b) we used $\beta=0$, $a_{\rm test}=1/(8c_x)$ and
+$w_{\rm test}=X(1-1/8)/(8c_x)$. The combined class has $\rho_f=1/8$.
+We chose the largest $\varepsilon_{\rm rob}$ satisfying
+$R_\alpha\le X/2$ and the all-time input bound, then reduced it
+tenfold four times. Each series uses the same $d_f\sqrt\varepsilon$.
+At zero prediction the residual points along the positive angle axis.
+The two-channel error uses the cyclic maps with
+$\alpha=d_{\rm cyc}\sqrt\varepsilon$ even above the common range.
+
+\paragraph{Numerical checks.}
+Ten of 972 checks of the periodic peak missed tolerance in the first
+odd block. The largest absolute discrepancy was below $3\times10^{-12}$.
+At the lowest common noise level, changing the differentiation step
+reversed command signs in nine of 18 paired observer runs and raised
+the group peak by about $7\%$. See \texttt{reference\_tables/sensitivity.json}.
+\newpage
+\section*{Controller design and bounds}
+For the emulated sensor (58) we tested command intervals of 10, 50, 100 and
+200\,ms with steering horizons of 4, 8, 16 and 32. The simulations use a
+50\,ms hold (five RK4 steps) and $H=32$. The full grid, both rank
+tests and the nine Riccati weight pairs are in \texttt{reference\_tables/}.
+
+\medskip
+\textbf{Table S1.} State and input bounds including the initial transient.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Design & Noise level & Bound on $\norm{x_t}$ & Bound on $|u_t|$\\
+\midrule
+Cyclic, $H=32$ & $\varepsilon_{\max}\simeq3.49\times10^{-9}$ & $0.245$ & $0.555$\\
+Observer, nominal & $\varepsilon_{\max}$ & $0.202$ & $0.684$\\
+Observer, nominal & Own limit $\simeq1.30\times10^{-6}$ & $0.218$ & $0.709$\\
+Observer, robust & $\varepsilon_{\rm rob}\simeq5.62\times10^{-7}$ & $0.246$ & $0.725$\\
+\bottomrule
+\end{tabular*}
+
+We evaluated the bounds in floating point at the unrounded noise levels and rounded each bound upwards.
+
+\medskip
+\textbf{Table S2.} Bounds for selected horizons on the nominal linear plant.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$H$ & Lower bound, all probes & Upper bound, tuned probe & Input bound\\
+\midrule
+22 & $143.5$ & $145$ & $0.999$\\
+23 & $150$ & $153$ & $0.919$\\
+24 & $150$ & $162$ & $0.852$\\
+32 & $273$ & $288$ & $0.555$\\
+\bottomrule
+\end{tabular*}
+
+The middle columns bound $J_\varepsilon(\pi_{H,\alpha})/\sqrt\varepsilon$.
+The lower bound holds for every admissible constant probe.
+The upper and input bounds use $\alpha=\sqrt{L_{\rm cyc}\varepsilon/Q_{\rm cyc}}$
+at each horizon. Inputs include the first block.
+
+\medskip
+\begin{minipage}[c]{.598\linewidth}
+\includegraphics[width=\linewidth]{figures/cartpole_horizons.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.378\linewidth}
+\textbf{Figure S2.} Bounds in Proposition~10.
+Each point gives a lower bound on
+$J_\varepsilon(\pi_{H,\alpha})/J_\varepsilon(\pi_{\rm obs})$
+for all admissible amplitudes at one horizon.
+The input bound uses the tuned probe in Table~S2.
+The dashed line marks the input limit.
+\end{minipage}
+
+For $H=22,\ldots,32$ we take the larger lower endpoint for phases
+seven and nine in (63) after taking square roots, then divide by the
+upper endpoint for $K_x$. The abscissa uses the upper bound on
+$\max\{I_0,I_{\rm rec}\}/U$ at the conservative noise ceiling
+$3.494\times10^{-9}$. We round the ordinate down and the abscissa up
+to four decimal places. See \texttt{reference\_tables/horizons.json}.
+
+\paragraph{Observer tail.}
+For $m_f=48$ and $T_f=288$ we verified $\norm{F^{m_f}}_{\rm F}<1$.
+Writing $j=T_f+km_f+s$ and using the Frobenius norm gives
+\[
+ \sum_{j\ge T_f}\norm{\Pi_iF^jG}
+ \le \frac{\norm{\Pi_i}_{\rm F}\norm{F^{T_f}}_{\rm F}}
+          {1-\norm{F^{m_f}}_{\rm F}}
+       \sum_{s=0}^{m_f-1}\norm{F^sG}_{\rm F}.
+\]
+The same sum bounds the tail supremum for $G=G_r$. The interval scripts
+treat the archived binary64 matrix entries as exact and round outwards.
+\end{document}

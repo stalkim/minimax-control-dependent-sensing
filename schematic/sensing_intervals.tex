@@ -1,0 +1,46 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usetikzlibrary{arrows.meta,patterns}
+\definecolor{ink}{HTML}{222222}
+\definecolor{blue}{HTML}{005A8D}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,draw=ink,text=ink,line cap=round,
+                     line join=round,font=\fontsize{10}{11}\selectfont,
+                     line width=.65pt,>={Stealth[length=2mm,width=1.35mm]}]
+% Ideal current excitation, with a high-impedance voltmeter.
+\node at (1,30) {(a)};
+\begin{scope}[xshift=6mm,yshift=2.5mm]
+ \draw (0,9.5)--(0,26)--(34,26)--(34,9.5)
+       (0,16.5)--(0,0)--(34,0)--(34,16.5);
+ \draw[fill=white] (0,13) circle (4) (34,13) circle (4);
+ \draw[->,line width=.8pt] (0,10.4)--(0,15.6);
+ \node at (34,13) {$\mathrm{V}$};
+ \node at (34,6.6) {$-$};
+ \node at (34,19.5) {$+$};
+ \draw (17,26)--(17,19) (17,0)--(17,7);
+ \draw[line width=.9pt,blue] (15,7) rectangle (19,19);
+ \foreach \y in {0,26} \fill[ink] (17,\y) circle (.68);
+ \draw[->] (5,26)--(11,26) node[midway,above] {$I$};
+ \node[blue,right] at (19.8,13) {$R$};
+ \node[right] at (38.2,13) {$V_{\rm m}$};
+\end{scope}
+% One vertical unit is epsilon_V, one horizontal unit is epsilon_V / Delta R.
+\node at (59,30) {(b)};
+\begin{scope}[xshift=78mm,yshift=6mm,x=12.8mm,y=4.2mm]
+ \fill[pattern=north east lines,pattern color=ink] (0,-1)--(2,1)--(0,1)--cycle;
+ \draw[densely dashed] (0,-1)--(4.4,-1) (0,1)--(4.4,1);
+ \draw[blue,line width=.9pt] (0,-1)--(4.4,3.4) (0,1)--(4.4,5.4);
+ \draw[->] (0,-1.4)--(0,5.8) node[above] {$V_{\rm m}-IR_0$};
+ \draw[->] (0,0)--(5.1,0) node[right] {$I$};
+ \node[left] at (0,1) {$\varepsilon_V$};
+ \node[left] at (0,-1) {$-\varepsilon_V$};
+ \node[left] at (0,0) {$0$};
+ \draw[thin,densely dotted] (2,1)--(2,-1.5);
+ \fill (2,1) circle[radius=.60mm];
+ \node[below] at (2,-1.45) {$2\varepsilon_V/\Delta R$};
+ \node[blue,anchor=west] at (4.4,4.4) {$R_0+\Delta R$};
+ \node[anchor=west] at (4.4,1) {$R_0$};
+\end{scope}
+\end{tikzpicture}
+\end{document}
